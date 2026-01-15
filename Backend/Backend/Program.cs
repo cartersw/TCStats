@@ -21,8 +21,8 @@ builder.Services.AddCors(options =>
 string connectionString = builder.Configuration.GetConnectionString
 ("Default") ?? throw new ArgumentNullException("connectionString is null");
 
-builder.Services.AddDbContext<AppDbContext>(op=>op.UseSqlite
-(connectionString));
+builder.Services.AddDbContext<AppDbContext>(op=>op.UseSqlServer
+(connectionString, sql => sql.EnableRetryOnFailure()));
 var app = builder.Build();
 
 app.UseCors(MyAllowSpecificOrigins);

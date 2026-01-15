@@ -4,7 +4,7 @@ POST  {{base_address}}
 Content-Type: application/json
 
 {
-    "name" : "helmlo"
+    "name" : "wow azure"
 }
 
 

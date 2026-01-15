@@ -496,3 +496,8 @@ dist-ssr/
 *.db-wal
 *.sqlite
 *.sqlite3
+
+
+
+appsettings.json
+appsettings.Development.json
