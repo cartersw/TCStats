@@ -1,0 +1,37 @@
+@base_address = http://localhost:3000/api/sample
+
+POST  {{base_address}}
+Content-Type: application/json
+
+{
+    "name" : "test db now"
+}
+
+
+###
+GET  {{base_address}}
+
+###
+GET http://localhost:3000/api/sample/5
+Accept: application/json
+
+
+###
+PUT  {{base_address}}/4
+Content-Type: application/json
+
+{
+    "Id" : 4,
+    "name" : "helloooo"
+}
+
+###
+Delete  {{base_address}}/4
+Content-Type: application/json
+
+{
+    "Id" : 4
+}
+
+###
+GET https://steamcommunity.com/market/priceoverview/?appid=730&market_hash_name=Chroma%203%20Case&currency=1&format=json

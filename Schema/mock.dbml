@@ -1,0 +1,23 @@
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table collections {
+  id integer [primary key]
+  name varchar
+}
+
+Table skins {
+  id integer [primary key]
+  skin varchar
+  collection int
+  rarity int
+}
+
+Table rarity {
+  id integer [primary key]
+  name varchar
+}
+
+
+Ref: "skins"."rarity" < "rarity"."id"
+
+Ref: "skins"."collection" < "collections"."id"
