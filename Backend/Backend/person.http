@@ -4,7 +4,7 @@ POST  {{base_address}}
 Content-Type: application/json
 
 {
-    "name" : "wow azure"
+    "name" : "test db now"
 }
 
 
@@ -32,3 +32,6 @@ Content-Type: application/json
 {
     "Id" : 4
 }
+
+###
+GET https://steamcommunity.com/market/priceoverview/?appid=730&market_hash_name=Chroma%203%20Case&currency=1&format=json
