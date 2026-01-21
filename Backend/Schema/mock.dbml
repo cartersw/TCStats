@@ -8,6 +8,7 @@ Table collections {
 Table skins {
   id integer [primary key]
   skin varchar
+  floatvalue double
   collection int
   rarity int
 }
@@ -21,3 +22,4 @@ Table rarity {
 Ref: "skins"."rarity" < "rarity"."id"
 
 Ref: "skins"."collection" < "collections"."id"
+
