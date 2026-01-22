@@ -1,15 +1,15 @@
 // Docs: https://dbml.dbdiagram.io/docs
 
-Table collections {
+Table skincollections {
   id integer [primary key]
   name varchar
 }
 
 Table skins {
   id integer [primary key]
-  skin varchar
+  skinname varchar
   floatvalue double
-  collection int
+  skincollection int
   rarity int
 }
 
@@ -21,5 +21,5 @@ Table rarity {
 
 Ref: "skins"."rarity" < "rarity"."id"
 
-Ref: "skins"."collection" < "collections"."id"
+Ref: "skins"."skincollection" < "skincollections"."id"
 
