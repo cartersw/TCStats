@@ -8,7 +8,6 @@ Table skincollections {
 Table skins {
   id integer [primary key]
   skinname varchar
-  floatvalue double
   skincollection int
   rarity int
 }

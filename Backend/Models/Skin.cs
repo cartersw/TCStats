@@ -11,7 +11,6 @@ public class Skin
     public string SkinName { get; set; } = string.Empty;
     [Required]
     [MaxLength(11)]
-    public double FloatValue { get; set; }
     public int SkinCollectionId { get; set; }
     //public SkinCollection? SkinCollection { get; set; }
     public int RarityId { get; set; }
