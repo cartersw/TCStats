@@ -1,6 +1,8 @@
+using System.Reflection.Metadata.Ecma335;
 using Backend.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Controllers
 {
@@ -14,5 +16,61 @@ namespace Backend.Controllers
         {
             _context = context;
         }
+
+        [HttpPost]
+
+        public async Task<IActionResult> AddRarity(Rarity rarity)
+        {
+            try
+            {
+                _context.Rarities.Add(rarity);
+                await _context.SaveChangesAsync();
+                return CreatedAtRoute ("GetRarity", new{id = rarity.Id}, rarity);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+            }
+        }
+
+        [HttpGet]
+
+        public async Task<IActionResult> GetRarity()
+        {
+            try
+            {
+                var rarity = await _context.Rarities.ToListAsync();
+                return Ok(rarity);
+            }
+            catch(Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+            }
+            
+        }
+
+        [HttpGet("{id:int}", Name = "GetRarity")]
+
+        public async Task<IActionResult> GetRarity(int id)
+        {
+            try
+            {
+                var rarity = await _context.Rarities.FindAsync(id);
+
+                if(rarity is null)
+                {
+                    return NotFound();
+                }
+                return Ok(rarity);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+            }
+        } 
+
+        
+
+
     }
 }

@@ -10,10 +10,10 @@ public class AppDbContext : DbContext
        
     }
 
-    public DbSet<Sample> Samples { get; set; }
-    public DbSet<Skin> Skins => Set<Skin>();
-    public DbSet<SkinCollection> SkinCollections => Set<SkinCollection>();
-    public DbSet<Rarity> Rarities => Set<Rarity>();
+    public DbSet<Sample> Samples { get; set;}
+    public DbSet<Skin> Skins { get; set;}
+    public DbSet<SkinCollection> SkinCollections {get; set;}
+    public DbSet<Rarity> Rarities {get; set;}
 
 
 }
