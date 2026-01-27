@@ -67,7 +67,29 @@ namespace Backend.Controllers
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
             }
-        } 
+        }
+
+        [HttpDelete("{id:int}")]
+
+        public async Task<IActionResult> DeleteRarity(int id)
+        {
+            try
+            {
+                var rarity = await _context.Rarities.FindAsync(id);
+                if(rarity is null)
+                {
+                    return NotFound();
+                }
+                _context.Rarities.Remove(rarity);
+                await _context.SaveChangesAsync();
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+            }
+        }
+
 
         
 

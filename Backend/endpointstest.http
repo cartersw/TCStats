@@ -29,11 +29,11 @@ Content-Type: application/json
 }
 
 ###
-Delete  {{base_address}}/4
+Delete  {{rarity_address}}/9
 Content-Type: application/json
 
 {
-    "Id" : 4
+    "Id" : 9
 }
 
 ###
