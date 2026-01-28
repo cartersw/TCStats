@@ -12,7 +12,7 @@ Content-Type: application/json
 
 
 ###
-GET  {{base_address}}
+GET  {{rarity_address}}
 
 ###
 GET http://localhost:3000/api/sample/5
@@ -29,12 +29,13 @@ Content-Type: application/json
 }
 
 ###
-Delete  {{rarity_address}}/9
+Delete  {{rarity_address}}/7
 Content-Type: application/json
 
 {
-    "Id" : 9
+    "Id" : 7
 }
 
 ###
 GET https://steamcommunity.com/market/priceoverview/?appid=730&market_hash_name=Chroma%203%20Case&currency=1&format=json
+
