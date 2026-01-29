@@ -2,17 +2,35 @@
 
 @rarity_address = http://localhost:3000/api/rarity
 
-POST  {{base_address}}
+@collection_address = http://localhost:3000/api/skincollection
+
+POST  {{collection_address}}
 Content-Type: application/json
 
 {
     
-    "name" : "Contraband"
+    "name" : "test collection 4"
+}
+
+###
+POST  {{collection_address}}
+Content-Type: application/json
+
+{
+    
+    "name" : "test collection 4"
 }
 
 
 ###
+GET  {{base_address}}
+
+###
 GET  {{rarity_address}}
+
+
+###
+GET  {{collection_address}}
 
 ###
 GET http://localhost:3000/api/sample/5
@@ -20,11 +38,26 @@ Accept: application/json
 
 
 ###
-PUT  {{base_address}}/4
+GET http://localhost:3000/api/skincollection/2
+Accept: application/json
+
+
+
+###
+PUT  {{collection_address}}/4
 Content-Type: application/json
 
 {
     "Id" : 4,
+    "name" : "helloooo"
+}
+
+###
+PUT  {{base_address}}/3
+Content-Type: application/json
+
+{
+    "Id" : 3,
     "name" : "helloooo"
 }
 
@@ -34,6 +67,14 @@ Content-Type: application/json
 
 {
     "Id" : 7
+}
+
+###
+Delete  {{collection_address}}/2
+Content-Type: application/json
+
+{
+    "Id" : 2
 }
 
 ###

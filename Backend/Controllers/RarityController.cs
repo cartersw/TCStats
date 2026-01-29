@@ -69,6 +69,30 @@ namespace Backend.Controllers
             }
         }
 
+        [HttpPut("{id:int}")]
+
+        public async Task<IActionResult> UpdateRarity(int id, [FromBody] Rarity rarity)
+        {
+            try
+            {
+                if(id != rarity.Id)
+                {
+                    return BadRequest("id mismatch body url");
+                }
+                if(!await _context.Rarities.AnyAsync(p => p.Id == id))
+                {
+                    return NotFound();
+                }
+                _context.Rarities.Update(rarity);
+                await _context.SaveChangesAsync();
+                return NoContent();
+            }
+            catch(Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+            }
+        }
+
         [HttpDelete("{id:int}")]
 
         public async Task<IActionResult> DeleteRarity(int id)

@@ -72,6 +72,30 @@ namespace Backend.Controllers
             }
         }
 
+        [HttpPut("{id:int}")]
+
+        public async Task<IActionResult> UpdateSkinCollection(int id, [FromBody]SkinCollection skinCollection)
+        {
+            try
+            {
+                if(id != skinCollection.Id)
+                {
+                    return BadRequest("id mismatch with url");
+                }
+                if(!await _context.SkinCollections.AnyAsync(p => p.Id == id))
+                {
+                    return NotFound();
+                }
+                _context.SkinCollections.Update(skinCollection);
+                await _context.SaveChangesAsync();
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+            }
+        }
+
         [HttpDelete("{id:int}")]
 
         public async Task<IActionResult> DeleteSkinCollection(int id)
