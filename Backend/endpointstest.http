@@ -4,6 +4,8 @@
 
 @collection_address = http://localhost:3000/api/skincollection
 
+@skin_address = http://localhost:3000/api/skin
+
 POST  {{collection_address}}
 Content-Type: application/json
 
@@ -20,6 +22,27 @@ Content-Type: application/json
     
     "name" : "test collection 4"
 }
+
+###
+POST  {{rarity_address}}
+Content-Type: application/json
+
+{
+    
+    "name" : "test rarity 4"
+}
+
+###
+POST  {{skin_address}}
+Content-Type: application/json
+
+{
+    
+    "name" : "safari mesh fake gun",
+    "skincollectionid" : "3",
+    "rarityid" : "2"
+}
+
 
 
 ###
@@ -28,6 +51,9 @@ GET  {{base_address}}
 ###
 GET  {{rarity_address}}
 
+
+###
+GET  {{skin_address}}
 
 ###
 GET  {{collection_address}}
@@ -41,15 +67,19 @@ Accept: application/json
 GET http://localhost:3000/api/skincollection/2
 Accept: application/json
 
+###
+GET http://localhost:3000/api/skin/2
+Accept: application/json
+
 
 
 ###
-PUT  {{collection_address}}/4
+PUT  {{collection_address}}/6
 Content-Type: application/json
 
 {
-    "Id" : 4,
-    "name" : "helloooo"
+    "Id" : 6,
+    "name" : "editing collection"
 }
 
 ###
@@ -60,6 +90,16 @@ Content-Type: application/json
     "Id" : 3,
     "name" : "helloooo"
 }
+
+###
+PUT  {{rarity_address}}/8
+Content-Type: application/json
+
+{
+    "Id" : 8,
+    "name" : "test edit rarity"
+}
+
 
 ###
 Delete  {{rarity_address}}/7
