@@ -30,6 +30,22 @@ namespace Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
             }
         }
+
+        [HttpGet]
+
+        public async Task<IActionResult> GetSkin()
+        {
+            try
+            {
+                var skin = await _context.Skins.ToListAsync();
+                return Ok(skin);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+
+            }
+        }
         
 
         [HttpGet("{id:int}", Name ="GetSkin")]
@@ -54,6 +70,8 @@ namespace Backend.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
             }
         }
+
+
 
 
     }
