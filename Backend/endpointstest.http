@@ -56,6 +56,9 @@ GET  {{rarity_address}}
 GET  {{skin_address}}
 
 ###
+GET  {{skin_address}}
+
+###
 GET  {{collection_address}}
 
 ###

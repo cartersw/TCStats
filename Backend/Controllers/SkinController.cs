@@ -33,12 +33,21 @@ namespace Backend.Controllers
 
         [HttpGet]
 
-        public async Task<IActionResult> GetSkin()
+        public async Task<IActionResult> GetSkins([FromQuery] int? rarityId)
         {
             try
             {
-                var skin = await _context.Skins.ToListAsync();
-                return Ok(skin);
+                var query = _context.Skins.AsQueryable();
+                if (rarityId.HasValue)
+                {
+                    query = query.Where(s => s.RarityId == rarityId.Value);
+                }
+                var skins = await query
+                .Include(s => s.Rarity)
+                .Include(s => s.SkinCollection)
+                .ToListAsync();
+                
+                return Ok(skins);
             }
             catch (Exception ex)
             {
