@@ -33,7 +33,10 @@ namespace Backend.Controllers
 
         [HttpGet]
 
-        public async Task<IActionResult> GetSkins([FromQuery] int? rarityId)
+        public async Task<IActionResult> GetSkins(
+            [FromQuery] int? rarityId,
+            [FromQuery] int? collectionId
+            )
         {
             try
             {
@@ -55,6 +58,8 @@ namespace Backend.Controllers
 
             }
         }
+
+        
         
 
         [HttpGet("{id:int}", Name ="GetSkin")]
@@ -80,6 +85,10 @@ namespace Backend.Controllers
             }
         }
 
+       
+
+        
+        
 
 
 
