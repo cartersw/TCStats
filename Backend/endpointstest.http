@@ -123,3 +123,5 @@ Content-Type: application/json
 ###
 GET https://steamcommunity.com/market/priceoverview/?appid=730&market_hash_name=Chroma%203%20Case&currency=1&format=json
 
+###
+GET https://steamcommunity.com/market/search/render/?query=&start=0&count=100&search_descriptions=0&sort_column=default&sort_dir=desc&appid=730&category_730_ItemSet[]=tag_ItemSet_<Cset_community_1>

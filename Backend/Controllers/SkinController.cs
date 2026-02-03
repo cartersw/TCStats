@@ -92,7 +92,19 @@ namespace Backend.Controllers
         }
 
        
+        [HttpPut("{id:int}")]
 
+        public async Task<IActionResult> UpdateSkin(int id, [FromBody] Skin skin)
+        {
+            try
+            {
+                return NoContent();
+            }
+            catch(Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+            }
+        }
         
         
 
