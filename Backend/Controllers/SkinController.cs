@@ -98,6 +98,16 @@ namespace Backend.Controllers
         {
             try
             {
+                if(id != skin.Id)
+                {
+                    return BadRequest("id mismatch body url");
+                }
+                if(!await _context.Skins.AnyAsync(p => p.Id == id))
+                {
+                    return NotFound();
+                }
+                _context.Skins.Update(skin);
+                await _context.SaveChangesAsync();
                 return NoContent();
             }
             catch(Exception ex)
