@@ -35,7 +35,7 @@ namespace Backend.Controllers
 
         public async Task<IActionResult> GetSkins(
             [FromQuery] int? rarityId,
-            [FromQuery] int? collectionId
+            [FromQuery] int? skinCollectionId
             )
         {
             try
@@ -45,6 +45,12 @@ namespace Backend.Controllers
                 {
                     query = query.Where(s => s.RarityId == rarityId.Value);
                 }
+
+                if (skinCollectionId.HasValue)
+                {
+                    query = query.Where(s => s.SkinCollectionId == skinCollectionId.Value);
+                }
+
                 var skins = await query
                 .Include(s => s.Rarity)
                 .Include(s => s.SkinCollection)
