@@ -38,9 +38,9 @@ Content-Type: application/json
 
 {
     
-    "name" : "gold fake gun",
+    "name" : "purple fake gun",
     "skincollectionid" : "3",
-    "rarityid" : "3"
+    "rarityid" : "2"
 }
 
 
@@ -93,6 +93,18 @@ Content-Type: application/json
     "Id" : 3,
     "name" : "helloooo"
 }
+
+###
+PUT   {{skin_address}}/7
+Content-Type: application/json
+
+{
+    "Id" : 7,
+    "name" : "ourple fake gun",
+    "skincollectionid" : 3,
+    "rarityid" : 1
+}
+    
 
 ###
 PUT  {{rarity_address}}/8
