@@ -56,7 +56,12 @@ namespace Backend.Controllers
                     query = query.Where(s => s.SkinCollectionId == skinCollectionId.Value);
                 }
 
-                
+                if (!string.IsNullOrWhiteSpace(name))
+                {
+                    name = name.Trim();
+
+                    query = query.Where(s => EF.Functions.Like(s.Name, $"%{name}%"));
+                }
 
                 var skins = await query
                 .Include(s => s.Rarity)
