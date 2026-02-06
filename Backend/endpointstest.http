@@ -56,7 +56,7 @@ GET  {{rarity_address}}
 GET  {{skin_address}}
 
 ###
-GET  http://localhost:3000/api/skin?skinCollectionId=3&rarityID=2
+GET  http://localhost:3000/api/skin?name=red
 
 ###
 GET  {{collection_address}}

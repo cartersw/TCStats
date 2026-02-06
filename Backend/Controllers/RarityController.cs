@@ -35,11 +35,24 @@ namespace Backend.Controllers
 
         [HttpGet]
 
-        public async Task<IActionResult> GetRarity()
+        public async Task<IActionResult> GetRarity(
+            [FromQuery] string? name
+        )
         {
             try
             {
-                var rarity = await _context.Rarities.ToListAsync();
+                var query = _context.Rarities
+                .AsNoTracking()
+                .AsQueryable();
+
+                if (!string.IsNullOrWhiteSpace(name))
+                {
+                    name = name.Trim();
+
+                    query = query.Where(s => EF.Functions.Like(s.Name, $"%{name}%"));
+                }
+                var rarity = await query
+                .ToListAsync();
                 return Ok(rarity);
             }
             catch(Exception ex)
