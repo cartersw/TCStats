@@ -37,11 +37,26 @@ namespace Backend.Controllers
 
         [HttpGet]
 
-        public async Task<IActionResult> GetSkinCollection()
+        public async Task<IActionResult> GetSkinCollection(
+            [FromQuery] string? name
+        )
         {
             try
             {
-                var skinCollection = await _context.SkinCollections.ToListAsync();
+                var query = _context.SkinCollections
+                .AsNoTracking()
+                .AsQueryable();
+
+                if (!string.IsNullOrWhiteSpace(name))
+                {
+                    name = name.Trim();
+
+                    query = query.Where(s => EF.Functions.Like(s.Name, $"%{name}%"));
+                }
+
+                var skinCollection = await query
+                .ToListAsync();
+                
                 return Ok(skinCollection);
             }
             catch(Exception ex)

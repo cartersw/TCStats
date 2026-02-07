@@ -65,6 +65,13 @@ GET  {{collection_address}}
 GET http://localhost:3000/api/sample/5
 Accept: application/json
 
+###
+GET  http://localhost:3000/api/rarity?name=test
+
+###
+GET  http://localhost:3000/api/skincollection?name=edit
+
+
 
 ###
 GET http://localhost:3000/api/skincollection/2
